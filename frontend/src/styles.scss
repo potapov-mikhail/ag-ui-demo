@@ -1,0 +1,79 @@
+/* Global styles + theme tokens. Themes are switched via [data-theme] on <body>
+   by the changeTheme client tool. */
+
+:root,
+body[data-theme='light'] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --border: #d8dee6;
+  --text: #1b1f24;
+  --accent: #3b6cf6;
+  --accent-soft: #dbe6ff;
+  --danger: #d23f3f;
+  --ok: #1f9d57;
+}
+
+body[data-theme='dark'] {
+  --bg: #14171c;
+  --surface: #1d2128;
+  --surface-2: #252b33;
+  --border: #333b45;
+  --text: #e6e9ee;
+  --accent: #6f9bff;
+  --accent-soft: #28344f;
+  --danger: #ff6b6b;
+  --ok: #46c882;
+}
+
+body[data-theme='solar'] {
+  --bg: #fdf6e3;
+  --surface: #fffbf0;
+  --surface-2: #f3ead0;
+  --border: #e0d3a8;
+  --text: #4a3f1f;
+  --accent: #b58900;
+  --accent-soft: #f5e6b8;
+  --danger: #dc322f;
+  --ok: #859900;
+}
+
+body[data-theme='ocean'] {
+  --bg: #0f2027;
+  --surface: #16313b;
+  --surface-2: #1d3e4a;
+  --border: #2c5663;
+  --text: #dff3f7;
+  --accent: #28c2c2;
+  --accent-soft: #18414a;
+  --danger: #ff7a7a;
+  --ok: #4fd6a0;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h2 { margin-top: 0; }
+.lead { opacity: 0.8; max-width: 65ch; }
+code { background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+
+button {
+  cursor: pointer; border: 1px solid transparent; border-radius: 8px;
+  padding: 0.5rem 0.9rem; font: inherit; font-weight: 600;
+  background: var(--accent); color: #fff;
+}
+button:hover:not(:disabled) { filter: brightness(1.05); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+button.danger { background: var(--danger); }
+
+h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+aside h3 { margin-top: 0; }
